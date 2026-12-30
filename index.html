@@ -680,6 +680,30 @@
         }
         @media (prefers-reduced-motion: reduce) { .show-slide { transition: none; } }
 
+        /* people + AI example */
+        .hybrid { margin-top: 4.5rem; }
+        .hybrid h4 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .35rem; }
+        .hybrid > p { font-size: .88rem; color: var(--muted); margin: 0 0 2rem; max-width: 36rem; }
+        .hybrid-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+        .hybrid-media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--surface); display: grid; place-items: center; }
+        .hybrid-media > img { width: 100%; height: 100%; object-fit: cover; }
+        .hybrid-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+        .hybrid-play {
+            position: absolute; right: .75rem; bottom: .75rem; width: 44px; height: 44px;
+            display: grid; place-items: center; border: 0; background: #0d0c14; color: #fff; font-size: .8rem;
+        }
+        .hybrid-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .hybrid-post { width: calc(100% - 2.5rem); background: #fff; color: #0d0c14; padding: 1.25rem; font-size: .82rem; line-height: 1.5; }
+        .hybrid-post strong { display: block; font-size: .92rem; }
+        .hybrid-post p { margin: .75rem 0; }
+        .hybrid-post ul { list-style: none; margin: 0; padding: .75rem 0 0; border-top: 1px solid #dddce4; display: grid; gap: .45rem; }
+        .hybrid-post li i { width: 1.4rem; color: #0052ff; }
+        .hybrid-who { display: block; margin: 1rem 0 .2rem; font-size: .78rem; font-weight: 600; color: var(--accent-light); }
+        [data-theme="light"] .hybrid-who { color: var(--accent); }
+        .hybrid-steps h5 { font-size: 1.05rem; font-weight: 700; margin: 0 0 .35rem; }
+        .hybrid-steps > li > p { font-size: .88rem; color: var(--muted); margin: 0; }
+        @media (max-width: 768px) { .hybrid { margin-top: 3.5rem; } .hybrid-steps { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+
         /* ── ABOUT ── */
         #about { background: var(--surface); position: relative; overflow: hidden; }
         .about-orb {
@@ -1451,6 +1475,43 @@
                         </li>
                 </ul>
             </div>
+            <div class="hybrid" id="hybrid">
+                <h4>People and AI, working together</h4>
+                <p>One post for Los Tres Amigos, from the photo to the schedule.</p>
+                <ol class="hybrid-steps">
+                    <li>
+                        <div class="hybrid-media"><img src="images/social/shrimp-fajitas-photo.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Photo of shrimp fajitas at Los Tres Amigos"></div>
+                        <span class="hybrid-who">People</span>
+                        <h5>1. Real photos</h5>
+                        <p>It starts with a real photo of the restaurant’s own food.</p>
+                    </li>
+                    <li>
+                        <div class="hybrid-media">
+                            <video id="hybrid-video" src="videos/los-tres-amigos-shrimp-fajitas-reel.mp4" poster="images/social/shrimp-fajitas-reel-poster.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Animated shrimp fajitas reel for Los Tres Amigos"></video>
+                            <button type="button" class="hybrid-play" aria-label="Play video"><i class="fas fa-play" aria-hidden="true"></i></button>
+                        </div>
+                        <span class="hybrid-who">People + AI</span>
+                        <h5>2. Design and video</h5>
+                        <p>We direct the design, and AI helps turn the photo into a short reel in the restaurant’s style.</p>
+                    </li>
+                    <li>
+                        <div class="hybrid-media">
+                            <div class="hybrid-post">
+                                <strong>Los Tres Amigos</strong>
+                                <p>Ending the year hot and sizzling. 🍤🔥 Shrimp fajitas, amigos!</p>
+                                <ul>
+                                    <li><i class="fas fa-calendar" aria-hidden="true"></i>Thursday, 10:00 AM</li>
+                                    <li><i class="fas fa-share-nodes" aria-hidden="true"></i>Facebook and Instagram</li>
+                                    <li><i class="fas fa-check" aria-hidden="true"></i>Approved by a person</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="hybrid-who">AI, approved by people</span>
+                        <h5>3. Posting and scheduling</h5>
+                        <p>AI drafts the caption and schedules the post. Nothing goes out until a person approves it.</p>
+                    </li>
+                </ol>
+            </div>
         </div>
     </section>
 
@@ -1831,6 +1892,16 @@
         window.addEventListener('scroll', () => {
             if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
         }, { passive: true });
+    </script>
+<script>
+        (function () {
+            const v = document.getElementById('hybrid-video'), b = v.parentElement.querySelector('.hybrid-play'), i = b.firstElementChild;
+            let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const sync = () => { i.className = v.paused ? 'fas fa-play' : 'fas fa-pause'; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+            v.addEventListener('play', sync); v.addEventListener('pause', sync);
+            b.addEventListener('click', () => { stopped = !v.paused; stopped ? v.pause() : v.play(); });
+            new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!stopped) v.play().catch(() => {}); }, { threshold: .4 }).observe(v);
+        })();
     </script>
 </body>
 </html>
