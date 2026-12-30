@@ -623,6 +623,94 @@
         .t-author strong { display: block; font-size: .83rem; font-weight: 600; }
         .t-author small { font-size: .73rem; color: var(--muted); }
 
+        /* how we work */
+        .process { position: relative; margin-top: 4rem; scroll-margin-top: 100px; outline: none; animation: processIn .45s ease-out; }
+        .process[hidden] { display: none; }
+        @keyframes processIn { from { opacity: 0; transform: translateY(16px); } }
+        @media (prefers-reduced-motion: reduce) { .process { animation: none; } }
+        .process h3, .process-intro { padding-right: 60px; }
+        .process-close {
+            position: absolute; top: 0; right: 0;
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            background: transparent; border: 1px solid var(--border); color: var(--text);
+            transition: border-color .2s, color .2s;
+        }
+        [data-theme="light"] .process-close { border-color: rgba(13,12,20,.18); }
+        .process-close:hover { border-color: var(--accent); color: var(--accent-light); }
+        .process-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .process h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .35rem; }
+        .process-intro { font-size: .88rem; color: var(--muted); margin: 0 0 2rem; }
+        .process-steps {
+            list-style: none; margin: 0; padding: 1px;
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+            background: var(--border);
+        }
+        .process-steps li { background: var(--bg); padding: 2rem 2.5rem; }
+        .process-steps span { display: block; font-size: 2rem; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--accent); margin-bottom: 1rem; }
+        .process-steps h4 { font-size: .95rem; font-weight: 600; margin: 0 0 .4rem; }
+        .process-steps p { font-size: .83rem; line-height: 1.65; color: var(--text); opacity: .68; margin: 0; }
+        @media (max-width: 992px) { .process-steps { grid-template-columns: repeat(2,1fr); } }
+        @media (max-width: 576px) {
+            .process { margin-top: 3.5rem; }
+            .process-steps { grid-template-columns: 1fr; }
+            .process-steps li { display: grid; grid-template-columns: 2.5rem 1fr; padding: 1.5rem 1.25rem; }
+            .process-steps span { grid-row: span 2; font-size: 1.5rem; margin: 0; }
+        }
+
+        /* client work carousel */
+        .showcase { margin-top: 5rem; }
+        .show-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
+        .show-head h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .35rem; }
+        .show-head p { font-size: .88rem; color: var(--muted); margin: 0; max-width: 34rem; }
+        .show-nav { display: flex; gap: .5rem; flex: none; }
+        .show-nav button {
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: .8rem;
+            transition: border-color .2s, color .2s;
+        }
+        [data-theme="light"] .show-nav button { border-color: rgba(13,12,20,.18); }
+        .show-nav button:hover { border-color: var(--accent); color: var(--accent-light); }
+        .show-nav button:focus-visible, .show-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .show-track {
+            --card: min(340px, 72vw);
+            list-style: none;
+            margin: 0;
+            padding: .5rem calc(50% - var(--card) / 2) 0;
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .show-track::-webkit-scrollbar { display: none; }
+        .show-slide {
+            flex: 0 0 var(--card);
+            scroll-snap-align: center;
+            opacity: .4;
+            transform: scale(.9);
+            transition: opacity .5s, transform .5s;
+            cursor: pointer;
+        }
+        .show-slide.is-active { opacity: 1; transform: none; cursor: default; }
+        .show-slide figure { margin: 0; }
+        .show-slide img { display: block; width: 100%; height: auto; }
+        .show-slide figcaption { padding: 1rem 0 0; }
+        .show-slide figcaption strong { display: block; font-size: .88rem; font-weight: 600; }
+        .show-slide figcaption small { font-size: .78rem; color: var(--muted); }
+        @media (max-width: 768px) {
+            .showcase { margin-top: 3.5rem; }
+            .show-head { flex-direction: column; align-items: flex-start; }
+            .show-track { -webkit-mask-image: none; mask-image: none; gap: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .show-slide { transition: none; } }
+
         /* ── ABOUT ── */
         #about { background: var(--surface); position: relative; overflow: hidden; }
         .about-orb {
@@ -971,7 +1059,7 @@
                 <div class="service-item">
                     <h4>Digital Marketing</h4>
                     <p>Data-driven strategies to increase your online visibility, engagement, and conversion rates.</p>
-                    <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    <a href="#marketingProcess" id="marketingMore" class="service-link" role="button" aria-expanded="false" aria-controls="marketingProcess">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="service-item">
                     <h4>UI/UX Design</h4>
@@ -988,6 +1076,43 @@
                     <p>Digital branding, photography, video production, and editing for a complete brand identity.</p>
                     <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
                 </div>
+            </div>
+            <div class="process" id="marketingProcess" tabindex="-1" aria-labelledby="marketingProcessTitle" role="region" hidden>
+                <button type="button" class="process-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+                <h3 id="marketingProcessTitle">How we work</h3>
+                <p class="process-intro">From the first photo to the final report, one team handles your social media.</p>
+                <ol class="process-steps">
+                    <li>
+                        <span aria-hidden="true">1</span>
+                        <h4>Photography</h4>
+                        <p>We photograph the food, the drinks and the restaurant, so every post shows the real thing.</p>
+                    </li>
+                    <li>
+                        <span aria-hidden="true">2</span>
+                        <h4>Strategy</h4>
+                        <p>We plan each week around your dishes, specials and holidays, with a calendar for every location.</p>
+                    </li>
+                    <li>
+                        <span aria-hidden="true">3</span>
+                        <h4>Design</h4>
+                        <p>We turn the photos into flyers and reels in your own colors, fonts and logo.</p>
+                    </li>
+                    <li>
+                        <span aria-hidden="true">4</span>
+                        <h4>Approval</h4>
+                        <p>You see every post before it goes out. Nothing is published without your OK.</p>
+                    </li>
+                    <li>
+                        <span aria-hidden="true">5</span>
+                        <h4>Publishing</h4>
+                        <p>We schedule and post to Facebook and Instagram for each of your locations.</p>
+                    </li>
+                    <li>
+                        <span aria-hidden="true">6</span>
+                        <h4>Reporting</h4>
+                        <p>We report on how the posts performed and use the results to plan what comes next.</p>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -1108,6 +1233,69 @@
                         <small>Owner Director, Los Tres Amigos Co</small>
                     </div>
                 </div>
+            </div>
+            <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Social media work for our clients" data-aos="fade-up">
+                <div class="show-head">
+                    <div>
+                        <h3>What we do for them</h3>
+                        <p>Social media posts we design and publish for our restaurant clients.</p>
+                    </div>
+                    <div class="show-nav">
+                        <button type="button" data-show="prev" aria-label="Previous design"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                        <button type="button" data-show="pause" aria-label="Pause slideshow"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        <button type="button" data-show="next" aria-label="Next design"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <ul class="show-track" tabindex="0" aria-label="Designs">
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/los-tres-amigos-botana.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Botana social media post designed for Los Tres Amigos">
+                                <figcaption><strong>Los Tres Amigos</strong><small>Botana</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/mi-lindo-san-blas-pulpo-enamorado.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Pulpo Enamorado social media post designed for Mi Lindo San Blas">
+                                <figcaption><strong>Mi Lindo San Blas</strong><small>Pulpo Enamorado</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/casa-tequila-molcajete.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Molcajete social media post designed for Casa Tequila">
+                                <figcaption><strong>Casa Tequila</strong><small>Molcajete</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/los-tres-mex-grill-build-your-bowl.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Build Your Bowl social media post designed for Los Tres Mex Grill">
+                                <figcaption><strong>Los Tres Mex Grill</strong><small>Build Your Bowl</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/mi-lindo-san-blas-tacos-de-camaron.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Tacos de Camarón social media post designed for Mi Lindo San Blas">
+                                <figcaption><strong>Mi Lindo San Blas</strong><small>Tacos de Camarón</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/casa-tequila-chimichanga.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Chimichanga social media post designed for Casa Tequila">
+                                <figcaption><strong>Casa Tequila</strong><small>Chimichanga</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/mi-lindo-san-blas-camarones-zarandeados.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Camarones Zarandeados social media post designed for Mi Lindo San Blas">
+                                <figcaption><strong>Mi Lindo San Blas</strong><small>Camarones Zarandeados</small></figcaption>
+                            </figure>
+                        </li>
+                        <li class="show-slide">
+                            <figure>
+                                <img src="images/social/los-tres-amigos-burrito-chipotle.webp" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Burrito Chipotle social media post designed for Los Tres Amigos">
+                                <figcaption><strong>Los Tres Amigos</strong><small>Burrito Chipotle</small></figcaption>
+                            </figure>
+                        </li>
+                </ul>
             </div>
         </div>
     </section>
@@ -1389,6 +1577,79 @@
                 formError.style.display = 'block';
             }
         });
+
+        // Digital Marketing "Learn more" opens the process
+        (() => {
+            const link = document.getElementById('marketingMore');
+            const panel = document.getElementById('marketingProcess');
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function toggle(open) {
+                panel.hidden = !open;
+                link.setAttribute('aria-expanded', open);
+                AOS.refresh();
+                if (open) {
+                    panel.focus({ preventScroll: true });
+                    panel.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+                }
+            }
+            link.addEventListener('click', e => { e.preventDefault(); toggle(panel.hidden); });
+            link.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); toggle(panel.hidden); } });
+            panel.querySelector('.process-close').addEventListener('click', () => {
+                toggle(false);
+                link.focus({ preventScroll: true });
+                link.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+            });
+        })();
+
+        // Client work carousel
+        (() => {
+            const box = document.getElementById('showcase');
+            const track = box.querySelector('.show-track');
+            const slides = [...track.children];
+            const pauseBtn = box.querySelector('[data-show="pause"]');
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let current = -1, playing = !still, hold = false, visible = false;
+
+            const centre = el => el.offsetLeft - track.offsetLeft - (track.clientWidth - el.offsetWidth) / 2;
+            const go = i => track.scrollTo({ left: centre(slides[(i + slides.length) % slides.length]), behavior: still ? 'auto' : 'smooth' });
+            function mark() {
+                let best = 0, dist = Infinity;
+                slides.forEach((el, i) => {
+                    const d = Math.abs(centre(el) - track.scrollLeft);
+                    if (d < dist) { dist = d; best = i; }
+                });
+                if (best === current) return;
+                current = best;
+                slides.forEach((el, i) => el.classList.toggle('is-active', i === best));
+            }
+            function setPlaying(on) {
+                playing = on;
+                pauseBtn.firstElementChild.className = on ? 'fas fa-pause' : 'fas fa-play';
+                pauseBtn.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+            }
+
+            track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+            window.addEventListener('resize', mark);
+            box.querySelector('[data-show="prev"]').addEventListener('click', () => { setPlaying(false); go(current - 1); });
+            box.querySelector('[data-show="next"]').addEventListener('click', () => { setPlaying(false); go(current + 1); });
+            pauseBtn.addEventListener('click', () => setPlaying(!playing));
+            slides.forEach((el, i) => el.addEventListener('click', () => { if (i !== current) { setPlaying(false); go(i); } }));
+            track.addEventListener('keydown', e => {
+                const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+                if (step) { e.preventDefault(); setPlaying(false); go(current + step); }
+            });
+            // wait while someone is looking at, touching or tabbing through it
+            track.addEventListener('mouseenter', () => { hold = true; });
+            track.addEventListener('mouseleave', () => { hold = false; });
+            track.addEventListener('focus', () => { hold = true; });
+            track.addEventListener('blur', () => { hold = false; });
+            track.addEventListener('touchstart', () => setPlaying(false), { passive: true });
+            new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .4 }).observe(track);
+            setInterval(() => { if (playing && !hold && visible && !document.hidden) go(current + 1); }, 3500);
+
+            setPlaying(playing);
+            mark();
+        })();
 
         // Parallax orbs on scroll
         const orb1 = document.getElementById('orb1');
