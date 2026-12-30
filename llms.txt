@@ -1,6 +1,6 @@
 # AMOEBA
 
-> AMOEBA is a web and AI development agency in Chicago, Illinois, founded in 2015. We provide AI consulting on Anthropic's Claude, build custom websites, integrate AI into businesses, develop Web3 applications, design user interfaces, run digital marketing and produce branding, photography and video.
+> AMOEBA is a web and AI development agency in Chicago, Illinois, founded in 2015. We provide AI consulting, build custom websites, integrate AI into businesses, develop Web3 applications, design user interfaces, run digital marketing and produce branding, photography and video.
 
 - Location: 1446 N Wells St, Chicago, IL 60610, USA (Old Town)
 - Phone: +1 (312) 772-6712
@@ -9,7 +9,7 @@
 
 ## Services
 
-- AI Consulting: AI strategy and roadmaps, Claude assistants and agents, workflow automation and team training on Anthropic's Claude.
+- AI Consulting: AI strategy and roadmaps, AI assistants and agents, workflow automation and team training.
 - Web Development: custom, responsive websites built for speed, security and scalability.
 - Web3 Development: crypto wallets, DeFi platforms and blockchain applications.
 - Digital Marketing: data-driven strategies to increase online visibility, engagement and conversions.
@@ -19,5 +19,5 @@
 
 ## Pages
 
-- [Home](https://sacbe.us/): services, featured projects, client testimonials, about and FAQ
-- [Contact](https://sacbe.us/#contact): project request form, phone and address
+- [Home](https://amoebastudio.netlify.app/): services, featured projects, client testimonials, about and FAQ
+- [Contact](https://amoebastudio.netlify.app/#contact): project request form, phone and address

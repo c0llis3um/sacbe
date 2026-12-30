@@ -22,4 +22,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://sacbe.us/sitemap.xml
+Sitemap: https://amoebastudio.netlify.app/sitemap.xml
